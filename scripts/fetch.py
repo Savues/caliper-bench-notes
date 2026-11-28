@@ -48,6 +48,17 @@ def _complete(body):
     return body.rstrip()[-16:].lower().endswith(b'</html>')
 
 
+def _via_curl(url):
+    """urllib 在部分环境（iSH）反复截断，用 curl 兜底。缺 curl 则返回空。"""
+    import shutil
+    import subprocess
+    if not shutil.which('curl'):
+        return b''
+    r = subprocess.run(['curl', '-skSL', '--max-time', '180', '--retry', '2',
+                        '-A', HEADERS['User-Agent'], url], capture_output=True)
+    return r.stdout
+
+
 def fetch(url=URL, retries=RETRIES):
     """返回完整 HTML；不完整则重试，最终仍不完整返回空。"""
     insecure = False
@@ -66,7 +77,12 @@ def fetch(url=URL, retries=RETRIES):
         print(f'  第 {attempt + 1} 次取到不完整页面（{len(body) / 1e6:.2f} MB，'
               f'尾部={body[-24:]!r}），重试')
         time.sleep(3 * (attempt + 1))
-    print('  抓取失败：多次重试仍未拿到完整页面')
+
+    print('  urllib 重试耗尽，改用 curl')
+    body = _via_curl(url)
+    if _complete(body):
+        return body
+    print(f'  抓取失败：curl 也只得 {len(body) / 1e6:.2f} MB 的不完整页面')
     return b''
 
 
