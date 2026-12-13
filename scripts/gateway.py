@@ -52,6 +52,7 @@ RULES = [
     (r'nemotron-3-ultra',                       r'Nemotron-3 Ultra 550B-A55B \(NVIDIA\)'),
     (r'nemotron-3\.5-super-vl',                 r'Nemotron 3\.5 Super VL 120B-A12B \(NVIDIA\)'),
     (r'nemotron-3\.5-lightning',                r'Nemotron 3\.5 Lightning 30B-A3B \(NVIDIA\)'),
+    (r'minimax-m4|MiniMax-M4',                  r'MiniMax M4 Thinking'),
     (r'minimax-m3\.1',                          r'MiniMax M3\.1 Flash Preview Thinking'),
     (r'minimax-m3|MiniMax-M3',                  r'MiniMax m3 427B \(MiniMaxAI\)'),
     (r'minimax-m2\.5',                          r'MiniMax m2\.7 Thinking'),
