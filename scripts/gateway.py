@@ -30,7 +30,7 @@ RULES = [
     (r'deepseek-v4-pro',                        r'DeepSeek V4 Pro 0813$'),
     (r'^DeepSeek-V4-Flash$|/deepseek-v4-flash$|^deepseek-v4-flash$|0731free',
                                                 r'DeepSeek V4 Flash 2026-07-01 snapshot \(DeepSeek'),
-    (r'v4\.1-flash|DeepSeek-V4\.1-Flash',       r'DeepSeek V4\.1 Flash 1017 \(DeepSeek'),
+    (r'v4\.1-flash|DeepSeek-V4\.1-Flash',       r'DeepSeek V4\.1 Flash 1214 \(DeepSeek'),
     (r'^deepseek-3\.2$|kiro/deepseek-3\.2',     r'DeepSeek V3\.2 Thinking'),
     (r'gemini-4-argon',                         r'Gemini 4 Argon$'),
     (r'glm-5\.3-flash',                         r'GLM-5\.3 Flash Thinking \(ZAI'),
